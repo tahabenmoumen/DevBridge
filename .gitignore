@@ -1,0 +1,32 @@
+# Build output
+target/
+
+# Runtime logs
+logs/
+*.log
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.bak
+
+# Database exports and private records
+*.sql
+*.dump
+*.backup
+*.pdf
+*.zip
+*.rar

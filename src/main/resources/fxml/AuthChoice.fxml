@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.devbridge.ui.controllers.AuthChoiceController"
+           styleClass="root-pane">
+
+    <VBox styleClass="auth-choice-container">
+
+        <!-- ═══ HEADER / NAVBAR ═══ -->
+        <HBox styleClass="auth-choice-header" alignment="CENTER_LEFT" spacing="10">
+            <Label text="🔗" style="-fx-font-size: 18; -fx-text-fill: #00d4ff;"/>
+            <Label text="DevBridge" styleClass="auth-choice-logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back to Home" styleClass="btn-back-intro" onAction="#onBack"/>
+        </HBox>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <VBox fx:id="rootContainer" VBox.vgrow="ALWAYS" alignment="CENTER" spacing="36">
+
+            <!-- Title -->
+            <VBox spacing="10" alignment="CENTER">
+                <Label text="Who Are You?" styleClass="role-choice-title"/>
+                <Label text="Choose your role to get started with DevBridge"
+                       styleClass="role-choice-subtitle"/>
+            </VBox>
+
+            <!-- Cards Row -->
+            <HBox alignment="CENTER" spacing="44">
+
+                <!-- Developer Card -->
+                <VBox fx:id="devCard" styleClass="choice-card" spacing="20" alignment="CENTER">
+                    <padding>
+                        <Insets top="36" right="32" bottom="36" left="32"/>
+                    </padding>
+
+                    <StackPane styleClass="choice-icon-container">
+                        <Label text="👨‍💻" styleClass="choice-icon"/>
+                    </StackPane>
+
+                    <Label text="Developer" styleClass="choice-title"/>
+                    <Label text="Find internships, projects&#10;and grow your career"
+                           styleClass="choice-description" wrapText="true" textAlignment="CENTER"/>
+
+                    <VBox spacing="8" alignment="TOP_LEFT">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="Access quality offers" styleClass="choice-feature"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="AI-powered matching" styleClass="choice-feature"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #00d4ff; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="Professional networking" styleClass="choice-feature"/>
+                        </HBox>
+                    </VBox>
+
+                    <Button text="I'm a Developer  →" styleClass="btn-dev-choose"
+                            prefWidth="220" onAction="#onDeveloperChoose"/>
+                </VBox>
+
+                <!-- Company Card -->
+                <VBox fx:id="companyCard" styleClass="choice-card" spacing="20" alignment="CENTER">
+                    <padding>
+                        <Insets top="36" right="32" bottom="36" left="32"/>
+                    </padding>
+
+                    <StackPane styleClass="choice-icon-container">
+                        <Label text="🏢" styleClass="choice-icon"/>
+                    </StackPane>
+
+                    <Label text="Company" styleClass="choice-title"/>
+                    <Label text="Recruit top talent for your&#10;projects and teams"
+                           styleClass="choice-description" wrapText="true" textAlignment="CENTER"/>
+
+                    <VBox spacing="8" alignment="TOP_LEFT">
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #a78bfa; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="Access a talent pool" styleClass="choice-feature"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #a78bfa; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="Smart AI matching" styleClass="choice-feature"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <Label text="✓" style="-fx-text-fill: #a78bfa; -fx-font-weight: bold; -fx-font-size: 13;"/>
+                            <Label text="Application management" styleClass="choice-feature"/>
+                        </HBox>
+                    </VBox>
+
+                    <Button text="I'm a Company  →" styleClass="btn-company-choose"
+                            prefWidth="220" onAction="#onCompanyChoose"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- Already have account -->
+            <HBox spacing="5" alignment="CENTER">
+                <Label text="Already have an account?" style="-fx-text-fill: rgba(255,255,255,0.5); -fx-font-size: 13;"/>
+                <Hyperlink text="Sign In" styleClass="form-link" onAction="#onSignIn"/>
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+</StackPane>

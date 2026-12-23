@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.devbridge.ui.controllers.IntroController"
+           styleClass="root-pane intro-root">
+
+    <VBox styleClass="intro-container">
+
+        <HBox styleClass="intro-navbar" alignment="CENTER_LEFT" spacing="12">
+            <StackPane styleClass="intro-brand-mark">
+                <Label text="D" styleClass="intro-brand-letter"/>
+            </StackPane>
+            <VBox spacing="0">
+                <Label text="DevBridge" styleClass="intro-logo"/>
+                <Label text="Developers and companies" styleClass="intro-logo-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox fx:id="heroSection" styleClass="intro-hero" alignment="CENTER" VBox.vgrow="ALWAYS" spacing="42">
+            <VBox fx:id="heroLeft" styleClass="intro-copy" spacing="18" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Smart ATS platform" styleClass="intro-badge"/>
+
+                    <VBox spacing="0">
+                    <Label text="Turn every" styleClass="intro-title"/>
+                    <Label text="profile into opportunity" styleClass="intro-title"/>
+                    <Label text="with precision." styleClass="intro-title-accent"/>
+                </VBox>
+
+                <Label fx:id="heroSubtitle"
+                       text="DevBridge connects developers and companies with clear matching, complete profiles, qualified offers, and smooth application tracking."
+                       styleClass="intro-subtitle" wrapText="true" maxWidth="620"/>
+
+                <HBox fx:id="heroButtons" spacing="14" alignment="CENTER_LEFT">
+                    <Button text="Get started" styleClass="btn-hero-primary" onAction="#onGetStarted" minHeight="52"/>
+                    <Button text="Sign in" styleClass="btn-hero-secondary" onAction="#onSignIn" minHeight="52"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Skill-based matching" styleClass="intro-chip"/>
+                    <Label text="Profile completion alerts" styleClass="intro-chip"/>
+                    <Label text="Real-time tracking" styleClass="intro-chip"/>
+                </HBox>
+            </VBox>
+
+            <StackPane fx:id="heroRight" styleClass="hero-stage" minWidth="540" maxWidth="610">
+                <VBox styleClass="matching-board" spacing="18" maxHeight="330">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <StackPane fx:id="livePulse" styleClass="live-dot-wrap">
+                            <Circle radius="5" styleClass="live-dot"/>
+                        </StackPane>
+                        <Label text="DevBridge Matching Flow" styleClass="board-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="ATS smart" styleClass="board-badge"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER" spacing="18">
+                        <VBox fx:id="devPreview" styleClass="profile-card-mini" spacing="12">
+                            <Label text="DEVELOPER" styleClass="mini-kicker"/>
+                            <Label text="Complete profile" styleClass="mini-title"/>
+                            <Label text="Skills, portfolio, and visibility" styleClass="mini-copy" wrapText="true"/>
+                            <HBox spacing="8">
+                                <Label text="CV" styleClass="mini-tag"/>
+                                <Label text="Skills" styleClass="mini-tag"/>
+                                <Label text="Match" styleClass="mini-tag"/>
+                            </HBox>
+                        </VBox>
+
+                        <StackPane fx:id="scoreRing" styleClass="score-ring">
+                            <Circle radius="68" styleClass="score-ring-bg"/>
+                            <Circle radius="56" styleClass="score-ring-inner"/>
+                            <VBox alignment="CENTER" spacing="0">
+                                <Label text="96%" styleClass="score-value"/>
+                                <Label text="MATCH" styleClass="score-label"/>
+                            </VBox>
+                        </StackPane>
+
+                        <VBox fx:id="companyPreview" styleClass="profile-card-mini company-mini" spacing="12">
+                            <Label text="COMPANY" styleClass="mini-kicker company"/>
+                            <Label text="Clear hiring" styleClass="mini-title"/>
+                            <Label text="Offers, candidates, and centralized tracking" styleClass="mini-copy" wrapText="true"/>
+                            <Label text="Fast decisions" styleClass="mini-insight"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </StackPane>
+        </HBox>
+
+        <VBox fx:id="featuresSection" styleClass="intro-features-section" spacing="0">
+            <HBox spacing="18">
+                <VBox fx:id="devFeatureCard" styleClass="intro-feature-card" spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                    <Label text="For developers" styleClass="feature-card-title"/>
+                    <Label text="Complete profile, visible portfolio, and recommendations aligned with your skills." styleClass="feature-card-desc" wrapText="true"/>
+                </VBox>
+                <VBox fx:id="companyFeatureCard" styleClass="intro-feature-card" spacing="10" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                    <Label text="For companies" styleClass="feature-card-title"/>
+                    <Label text="Structured offers, filtered candidates, and faster hiring decisions." styleClass="feature-card-desc" wrapText="true"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</StackPane>

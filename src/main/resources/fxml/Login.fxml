@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.devbridge.ui.controllers.LoginController"
+           styleClass="root-pane">
+
+    <HBox>
+
+        <!-- ═══ LEFT PANEL: Navy Brand ═══ -->
+        <VBox styleClass="auth-left-panel" spacing="28" alignment="CENTER">
+
+            <!-- Logo -->
+            <HBox spacing="10" alignment="CENTER">
+                <Label text="🔗" style="-fx-font-size: 18; -fx-text-fill: #00d4ff;"/>
+                <Label text="DevBridge" styleClass="app-logo"/>
+            </HBox>
+
+            <!-- Icon -->
+            <StackPane styleClass="panel-icon-container">
+                <Label text="🔐" styleClass="panel-icon"/>
+            </StackPane>
+
+            <!-- Text -->
+            <Label text="Welcome Back!" styleClass="panel-title"
+                   wrapText="true" textAlignment="CENTER"/>
+            <Label text="Sign in to access premium&#10;opportunities and connect with&#10;top companies worldwide."
+                   styleClass="panel-description" wrapText="true" textAlignment="CENTER"/>
+
+            <!-- Stats -->
+            <VBox styleClass="panel-stats" spacing="10">
+                <HBox styleClass="panel-stat" alignment="CENTER" spacing="14">
+                    <Label text="500+" styleClass="panel-stat-number"/>
+                    <Label text="Active Opportunities" styleClass="panel-stat-label"/>
+                </HBox>
+                <HBox styleClass="panel-stat" alignment="CENTER" spacing="14">
+                    <Label text="10K+" styleClass="panel-stat-number"/>
+                    <Label text="Developers Connected" styleClass="panel-stat-label"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+
+        <!-- ═══ RIGHT PANEL: Form ═══ -->
+        <ScrollPane styleClass="auth-form-container" fitToWidth="true"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" HBox.hgrow="ALWAYS">
+
+            <VBox style="-fx-background-color: #f8faff;" alignment="TOP_CENTER">
+
+                <VBox spacing="22" maxWidth="400" alignment="TOP_LEFT">
+                    <VBox.margin><Insets top="52" right="56" bottom="44" left="56"/></VBox.margin>
+
+                    <!-- Header -->
+                    <VBox spacing="6">
+                        <Label text="Sign In" styleClass="form-section-title"/>
+                        <Label text="Enter your credentials to access your account"
+                               styleClass="form-section-subtitle"/>
+                    </VBox>
+
+                    <!-- Email -->
+                    <VBox spacing="7">
+                        <Label text="Email Address" styleClass="form-label"/>
+                        <TextField fx:id="emailField" styleClass="form-input"
+                                   promptText="your.email@example.com"/>
+                    </VBox>
+
+                    <!-- Password -->
+                    <VBox spacing="7">
+                        <Label text="Password" styleClass="form-label"/>
+                        <StackPane maxWidth="Infinity">
+                            <PasswordField fx:id="passwordField" styleClass="form-input"
+                                           promptText="••••••••" maxWidth="Infinity"
+                                           style="-fx-padding: 13 48 13 16;"/>
+                            <TextField fx:id="passwordVisibleField" styleClass="form-input"
+                                       promptText="••••••••" visible="false" managed="false"
+                                       maxWidth="Infinity" style="-fx-padding: 13 48 13 16;"/>
+                            <Button fx:id="passwordToggleButton" text="👁" styleClass="password-eye-button"
+                                    onAction="#onTogglePassword" StackPane.alignment="CENTER_RIGHT"/>
+                        </StackPane>
+                    </VBox>
+
+                    <!-- Remember + Forgot -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="rememberMeCheckBox" text="Remember me"
+                                  styleClass="form-checkbox"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Hyperlink text="Forgot password?" styleClass="form-link"
+                                   onAction="#onForgotPassword"/>
+                    </HBox>
+
+                    <!-- Error -->
+                    <Label fx:id="errorMessage" styleClass="error-message"
+                           textAlignment="CENTER" wrapText="true"
+                           visible="false" managed="false"/>
+
+                    <!-- Sign In button -->
+                    <Button fx:id="loginButton" text="Sign In" styleClass="btn-primary"
+                            prefWidth="Infinity" minHeight="48" onAction="#onLogin"/>
+
+                    <!-- Or divider -->
+                    <HBox alignment="CENTER" spacing="12">
+                        <Separator HBox.hgrow="ALWAYS"/>
+                        <Label text="or"
+                               style="-fx-text-fill: #9ca3af; -fx-font-size: 12;"/>
+                        <Separator HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- Sign up link -->
+                    <HBox spacing="5" alignment="CENTER">
+                        <Label text="Don't have an account?"
+                               style="-fx-text-fill: #6b7280; -fx-font-size: 13;"/>
+                        <Hyperlink text="Create account" styleClass="form-link"
+                                   onAction="#onSignUp"/>
+                    </HBox>
+
+                    <!-- Back button -->
+                    <Button text="← Back to Home" styleClass="btn-secondary"
+                            prefWidth="Infinity" onAction="#onBack"/>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </HBox>
+</StackPane>
